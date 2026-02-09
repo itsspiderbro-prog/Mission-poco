@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#22c55e">
+<meta charset="UTF-8">
+<title>Mission Poco 2.9JT</title>
+<style>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+body {
+  font-family: Arial, sans-serif;
+  background: #020617;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+.card {
+  background: #020617;
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 420px;
+  margin: auto;
+  box-shadow: 0 0 20px #22c55e;
+}
+h1 { color: #22c55e; }
+button {
+  background: #22c55e;
+  border: none;
+  padding: 12px;
+  margin: 6px;
+  border-radius: 10px;
+  font-size: 14px;
+  width: 90%;
+}
+.progress {
+  background: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 22px;
+  margin: 10px 0;
+}
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg,#22c55e,#4ade80);
+  width: 0%;
+}
+.small { font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>MISSION POCO 2.9JT</h1>
+
+  <p>💰 Saldo: Rp<span id="money">0</span></p>
+  <p>🏆 Level: <span id="level">0</span></p>
+
+  <div class="progress">
+    <div class="bar" id="progressBar"></div>
+  </div>
+  <p class="small">1 Level = Rp100.000</p>
+
+  <button onclick="addMoney(8000)">🎒 Daily Quest +8.000</button>
+  <button onclick="addMoney(2000)">🔥 Perfect Day +2.000</button>
+  <button onclick="addMoney(5000)">🗓️ Weekend +5.000</button>
+  <button onclick="addMoney(25000)">⭐ Kerja Kecil +25.000</button>
+  <button onclick="addMoney(-5000)">❌ Jajan Impulsif</button>
+
+  <hr>
+  <button onclick="goFullScreen()">📱 FULL SCREEN MODE</button>
+  <button onclick="resetGame()">🔄 RESET GAME</button>
+</div>
+
+<!-- SFX -->
+<audio id="levelSound">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRAAAAAA/////w==" type="audio/wav">
+</audio>
+
+<script>
+let money = Number(localStorage.getItem("money")) || 0;
+let lastLevel = Math.floor(money / 100000);
+
+function update() {
+  document.getElementById("money").innerText = money.toLocaleString();
+
+  let level = Math.floor(money / 100000);
+  document.getElementById("level").innerText = level;
+
+  let progress = (money % 100000) / 100000 * 100;
+  document.getElementById("progressBar").style.width = progress + "%";
+
+  if (level > lastLevel) {
+    document.getElementById("levelSound").play();
+    alert("🎉 LEVEL UP! Sekarang Level " + level);
+    lastLevel = level;
+  }
+
+  localStorage.setItem("money", money);
+  localStorage.setItem("lastLevel", lastLevel);
+}
+
+function addMoney(amount) {
+  money += amount;
+  if (money < 0) money = 0;
+  update();
+}
+
+function resetGame() {
+  if (confirm("Yakin reset semua progress?")) {
+    money = 0;
+    lastLevel = 0;
+    update();
+  }
+}
+
+function goFullScreen() {
+  let el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen();
+}
+
+update();
+</script>
+</body>
+</html>
